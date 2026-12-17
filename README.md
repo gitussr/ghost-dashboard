@@ -2,6 +2,8 @@
 
 A calm, pure-white reimagining of the WordPress admin. The left sidebar is replaced by a floating dock at the bottom of the screen, the home screen is focused, and the type is small and precise: JetBrains Mono for interface text, Newsreader for headings.
 
+![The Ghost Dashboard home screen: a greeting, site stats, dashboard widgets and the floating dock at the bottom](docs/screenshot-dashboard.png)
+
 It is a skin, not a fork. **WordPress core is never touched**: everything is CSS and JavaScript scoped to the admin, and the stock admin is always one step away.
 
 - **Version:** 1.7.1
