@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Ghost Dashboard — login screen
+   Copyright (C) 2026 Chiranjit Karmakar — https://chiranjitkarmakar.com
+   Licensed under GPL-2.0-or-later. See LICENSE.txt.
+   ========================================================================== */
+
+@font-face {
+	font-family: "GW Mono";
+	src: url(fonts/jetbrains-mono.woff2) format("woff2");
+	font-weight: 100 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: "GW Serif";
+	src: url(fonts/newsreader.woff2) format("woff2");
+	font-weight: 200 800;
+	font-display: swap;
+}
+
+body.login.gw-login {
+	--gw-accent: #1B7462; /* Verdigris 700 */
+	--gw-ink: #15152a;
+	--gw-line: #e2e2ee;
+	--gw-line-2: #dcdcea;
+	--gw-ink-2: #34344c;
+	--gw-ink-3: #64647e;
+	--gw-panel: #f6f9f8;
+	--wp-admin-theme-color: var(--gw-accent);
+	background-color: #ffffff;
+	background-image: radial-gradient(rgba(21, 21, 60, .08) 1px, transparent 1px);
+	background-size: 18px 18px;
+	color: var(--gw-ink-2);
+	font-family: "GW Mono", ui-monospace, Consolas, monospace;
+	font-size: 12px;
+	font-feature-settings: "zero" 1;
+	-webkit-font-smoothing: antialiased;
+}
+
+.gw-login #login { width: 360px; max-width: calc(100% - 40px); padding-top: 14vh; }
+
+.gw-login h1 a {
+	width: auto;
+	height: auto;
+	margin: 0 0 22px;
+	padding: 0;
+	background: none;
+	text-indent: 0;
+	overflow: visible;
+	font-family: "GW Serif", Georgia, "Times New Roman", serif;
+	font-size: 34px;
+	font-weight: 400;
+	line-height: 1.05;
+	letter-spacing: -.02em;
+	color: var(--gw-ink);
+	text-align: left;
+	outline: 0;
+}
+.gw-login h1 a:before {
+	content: "// sign in";
+	display: block;
+	margin-bottom: 10px;
+	font-family: "GW Mono", ui-monospace, monospace;
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--gw-accent);
+}
+.gw-login h1 a:focus { box-shadow: none; text-decoration: underline; text-underline-offset: 4px; }
+
+.gw-login #loginform,
+.gw-login #lostpasswordform,
+.gw-login #registerform,
+.gw-login #resetpassform,
+.gw-login .admin-email-confirm-form {
+	margin-top: 0;
+	padding: 26px 24px 28px;
+	border: 1px solid var(--gw-line);
+	border-radius: 0;
+	box-shadow: 0 1px 2px rgba(13, 54, 45, .05), 0 14px 34px -18px rgba(13, 54, 45, .28);
+	background:
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 0 0 / 9px 1px no-repeat,
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 0 0 / 1px 9px no-repeat,
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 100% 0 / 9px 1px no-repeat,
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 100% 0 / 1px 9px no-repeat,
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 0 100% / 9px 1px no-repeat,
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 0 100% / 1px 9px no-repeat,
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 100% 100% / 9px 1px no-repeat,
+		linear-gradient(var(--gw-ink), var(--gw-ink)) 100% 100% / 1px 9px no-repeat,
+		var(--gw-panel);
+}
+
+.gw-login label {
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--gw-ink-2);
+}
+.gw-login .forgetmenot label { letter-spacing: .06em; }
+
+.gw-login input[type="text"],
+.gw-login input[type="password"],
+.gw-login input[type="email"] {
+	margin-top: 6px;
+	padding: 6px 10px;
+	font-family: inherit;
+	font-size: 14px;
+	border: 1px solid var(--gw-line-2);
+	border-radius: 0;
+	background: #fff;
+	box-shadow: none;
+}
+.gw-login input[type="text"]:focus,
+.gw-login input[type="password"]:focus,
+.gw-login input[type="email"]:focus {
+	border-color: var(--gw-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--gw-accent) 15%, transparent);
+}
+.gw-login input[type="checkbox"] { border-radius: 0; }
+
+.gw-login .button { border-radius: 0; font-family: inherit; }
+.gw-login .button-primary {
+	min-height: 34px;
+	padding: 0 18px;
+	background: var(--gw-ink);
+	border-color: var(--gw-ink);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	text-shadow: none;
+	box-shadow: none;
+}
+.gw-login .button-primary:hover,
+.gw-login .button-primary:focus { background: #2c2c4a; border-color: #2c2c4a; }
+.gw-login .button-primary:focus { box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--gw-accent); }
+.gw-login .wp-hide-pw { color: var(--gw-ink-3); }
+.gw-login .wp-hide-pw:focus { box-shadow: none; outline: 1px solid var(--gw-accent); }
+
+.gw-login .message,
+.gw-login .notice,
+.gw-login #login_error {
+	border: 1px solid var(--gw-line);
+	border-left: 3px solid var(--gw-accent);
+	border-radius: 0;
+	box-shadow: none;
+	background: #fff;
+	font-size: 12.5px;
+	color: var(--gw-ink-2);
+}
+.gw-login #login_error,
+.gw-login .notice-error { border-left-color: #B42318; }
+
+.gw-login #nav,
+.gw-login #backtoblog { padding: 0 2px; margin: 18px 0 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.gw-login #nav a,
+.gw-login #backtoblog a,
+.gw-login .privacy-policy-page-link a { color: var(--gw-ink-3); text-underline-offset: 3px; }
+.gw-login #nav a:hover,
+.gw-login #backtoblog a:hover { color: var(--gw-accent); }
+
+.gw-login .language-switcher { margin-top: 28px; }
+.gw-login .language-switcher select,
+.gw-login .language-switcher .button { border-radius: 0; }
+
+/* Info notices (e.g. "Check your email") use the accent; errors keep the red. */
+.gw-login .notice-info,
+.gw-login .message { border-left-color: var(--gw-accent); background: #fff; }
+.gw-login #login_error,
+.gw-login .notice-error { background: #fef3f2; }
+
+/* The eyebrow names the step the visitor is on. */
+.gw-login.login-action-lostpassword h1 a:before,
+.gw-login.login-action-retrievepassword h1 a:before { content: "// reset password"; }
+.gw-login.login-action-rp h1 a:before,
+.gw-login.login-action-resetpass h1 a:before { content: "// new password"; }
+.gw-login.login-action-register h1 a:before { content: "// create account"; }
+.gw-login.login-action-confirm_admin_email h1 a:before { content: "// confirm email"; }
+.gw-login.login-action-confirmaction h1 a:before { content: "// confirm"; }

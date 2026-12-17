@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Ghost Dashboard — module screens
+   Copyright (C) 2026 Chiranjit Karmakar — https://chiranjitkarmakar.com
+   Licensed under GPL-2.0-or-later. See LICENSE.txt.
+   Works with the Ghost skin on (inherits its tokens) and off (fallbacks).
+   ========================================================================== */
+
+/* Doto (SIL OFL) is the Ghost Dashboard / Chiranjit Karmakar brand face: wordmarks only, never body text. */
+@font-face {
+	font-family: "GD Brand";
+	src: url(fonts/doto.woff2) format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+.gd-page {
+	--gd-ink: var(--gw-ink, #1d2327);
+	--gd-ink-2: var(--gw-ink-2, #50575e);
+	--gd-ink-3: var(--gw-ink-3, #8c8f94);
+	--gd-line: var(--gw-line, #dcdcde);
+	--gd-line-2: var(--gw-line-2, #c3c4c7);
+	--gd-surface: var(--gw-surface, #fff);
+	--gd-sunk: var(--gw-sunk, #f6f7f7);
+	--gd-accent: var(--gw-accent, #1B7462);
+	--gd-accent-soft: var(--gw-accent-soft, #EAFAF7);
+	--gd-bad: var(--gw-danger, #B42318);
+	--gd-good: #1f9d55;
+	max-width: 1180px;
+}
+
+.gd-page .gd-head { margin: 18px 0 22px; }
+.gd-page .gd-eyebrow {
+	margin: 0 0 10px;
+	font-size: 10px;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--gd-ink-3);
+}
+.gd-page .gd-eyebrow:before { content: "// "; color: var(--gd-accent); }
+.gd-page .gd-head h1 { margin: 0; padding: 0; }
+.gd-page .gd-lede { max-width: 68ch; margin: 10px 0 0; color: var(--gd-ink-2); }
+
+.gd-page .gd-section {
+	margin: 34px 0 12px;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--gd-ink);
+}
+.gd-page .gd-section-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gd-page .gd-section-row .gd-section { margin-bottom: 12px; }
+
+/* corner brackets, shared with the dashboard */
+.gd-page .gd-license,
+.gd-page .gd-card,
+.gd-page .gd-form,
+.gd-page .gd-redirect-form {
+	position: relative;
+	background:
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 0 0 / 9px 1px no-repeat,
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 0 0 / 1px 9px no-repeat,
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 100% 0 / 9px 1px no-repeat,
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 100% 0 / 1px 9px no-repeat,
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 0 100% / 9px 1px no-repeat,
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 0 100% / 1px 9px no-repeat,
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 100% 100% / 9px 1px no-repeat,
+		linear-gradient(var(--gd-tick, var(--gd-ink)), var(--gd-tick, var(--gd-ink))) 100% 100% / 1px 9px no-repeat,
+		var(--gd-surface);
+	border: 1px solid var(--gd-line);
+	border-radius: 0;
+}
+
+/* ---------------------------------------------------------------- licence */
+
+.gd-page .gd-license {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px 28px;
+	margin: 0 0 22px;
+	padding: 22px 24px;
+}
+.gd-page .gd-license h2 {
+	margin: 0;
+	font-family: var(--gw-serif, Georgia, serif);
+	font-size: 26px;
+	font-weight: 400;
+	letter-spacing: -.01em;
+	color: var(--gd-ink);
+}
+.gd-page .gd-license.is-pro h2:after {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-left: 10px;
+	vertical-align: middle;
+	background: var(--gd-good);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--gd-good) 18%, transparent);
+}
+.gd-page .gd-meta { margin: 6px 0 0; font-size: 11px; color: var(--gd-ink-3); }
+.gd-page .gd-meta--warn { color: #b54708; }
+.gd-page .gd-license__form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gd-page .gd-license__form input[type="text"] { width: 340px; max-width: 100%; letter-spacing: .04em; }
+
+/* ---------------------------------------------------------------- module grid */
+
+.gd-page .gd-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 14px;
+}
+.gd-page .gd-card {
+	display: flex;
+	flex-direction: column;
+	padding: 18px 18px 16px;
+	transition: border-color .15s;
+}
+.gd-page .gd-card:hover { --gd-tick: var(--gd-accent); border-color: var(--gd-line-2); }
+.gd-page .gd-card.is-on { --gd-tick: var(--gd-accent); }
+.gd-page .gd-card__head { display: flex; align-items: center; justify-content: space-between; }
+.gd-page .gd-card__head .dashicons {
+	width: 34px;
+	height: 34px;
+	font-size: 18px;
+	line-height: 34px;
+	text-align: center;
+	color: var(--gd-ink);
+	background: var(--gd-sunk);
+	border: 1px solid var(--gd-line);
+}
+.gd-page .gd-card.is-on .gd-card__head .dashicons { color: #fff; background: var(--gd-ink); border-color: var(--gd-ink); }
+.gd-page .gd-card.is-locked .gd-card__head .dashicons { opacity: .55; }
+.gd-page .gd-tag {
+	padding: 2px 7px;
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: .14em;
+	color: var(--gd-ink-3);
+	border: 1px solid var(--gd-line);
+}
+.gd-page .gd-tag--pro { color: var(--gd-accent); border-color: currentColor; }
+.gd-page .gd-card__title { margin: 16px 0 6px; font-size: 13px; font-weight: 600; color: var(--gd-ink); letter-spacing: 0; text-transform: none; }
+.gd-page .gd-card__desc { flex: 1; margin: 0 0 16px; font-size: 11px; line-height: 1.6; color: var(--gd-ink-2); }
+.gd-page .gd-card__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid var(--gd-line);
+}
+.gd-page .gd-card__btns { display: flex; gap: 6px; }
+.gd-page .gd-card__btns form { margin: 0; }
+.gd-page .gd-state { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gd-ink-3); }
+.gd-page .gd-card.is-on .gd-state { color: var(--gd-good); }
+.gd-page .gd-card.is-on .gd-state:before { content: "● "; }
+
+.gd-page .gd-note { margin: 22px 0 0; font-size: 11px; color: var(--gd-ink-3); }
+.gd-page .gd-brand {
+	margin: 0;
+	font-family: "GD Brand", var(--gw-mono, monospace);
+	font-size: 15px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: var(--gd-ink);
+}
+.gd-page .gd-brand--lg { margin-bottom: 14px; font-size: 20px; color: var(--gd-accent); }
+.gd-page .gd-credit {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	margin: 44px 0 0;
+	padding-top: 16px;
+	border-top: 1px solid var(--gd-line);
+	font-size: 10px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--gd-ink-3);
+}
+.gd-page .gd-credit a { color: inherit; }
+.gd-page .gd-credit a:hover { color: var(--gd-accent); }
+
+/* ---------------------------------------------------------------- settings form */
+
+.gd-page .gd-form { padding: 6px 22px 4px; }
+.gd-page .gd-fields { display: grid; }
+.gd-page .gd-field { padding: 16px 0; border-bottom: 1px solid var(--gd-line); }
+.gd-page .gd-field:last-child { border-bottom: 0; }
+.gd-page .gd-field__label { display: block; margin-bottom: 8px; color: var(--gd-ink); font-weight: 500; }
+.gd-page .gd-field--checkbox .gd-field__label { display: inline; margin: 0; font-weight: 400; }
+.gd-page .gd-field .description { margin: 8px 0 0; color: var(--gd-ink-3); font-size: 11px; }
+.gd-page .gd-field textarea { max-width: 640px; }
+.gd-page .gd-actions { margin: 16px 0 18px; }
+.gd-page .gd-input { display: inline-flex; align-items: stretch; max-width: 100%; }
+.gd-page .gd-prefix {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 10px;
+	color: var(--gd-ink-3);
+	background: var(--gd-sunk);
+	border: 1px solid var(--gd-line-2);
+	border-right: 0;
+	white-space: nowrap;
+}
+.gd-page .gd-input .gd-prefix + input { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.gd-page input[type="color"] { width: 56px; height: 32px; padding: 2px; border: 1px solid var(--gd-line-2); background: var(--gd-surface); cursor: pointer; }
+
+/* switch */
+.gd-page .gd-switch { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }
+.gd-page .gd-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.gd-page .gd-switch__ui {
+	position: relative;
+	flex: 0 0 34px;
+	height: 18px;
+	background: var(--gd-sunk);
+	border: 1px solid var(--gd-line-2);
+	transition: background .15s, border-color .15s;
+}
+.gd-page .gd-switch__ui:after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 12px;
+	height: 12px;
+	background: var(--gd-ink-3);
+	transition: transform .2s, background .15s;
+}
+.gd-page .gd-switch input:checked + .gd-switch__ui { background: var(--gd-ink); border-color: var(--gd-ink); }
+.gd-page .gd-switch input:checked + .gd-switch__ui:after { transform: translateX(16px); background: #fff; }
+.gd-page .gd-switch input:focus-visible + .gd-switch__ui { box-shadow: 0 0 0 2px var(--gd-surface), 0 0 0 4px var(--gd-accent); }
+
+/* ---------------------------------------------------------------- tables & tools */
+
+.gd-page .gd-table { margin-top: 0; }
+.gd-page .gd-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.gd-page .gd-table td { vertical-align: middle; }
+.gd-page .gd-row-act { text-align: right; white-space: nowrap; }
+.gd-page .gd-inline { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.gd-page .gd-empty { padding: 28px !important; text-align: center; color: var(--gd-ink-3); }
+.gd-page .gd-nowrap { white-space: nowrap; }
+.gd-page .gd-dim { color: var(--gd-ink-3); }
+.gd-page .gd-trunc { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-page .gd-ok { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--gd-good); }
+.gd-page .gd-danger { color: var(--gd-bad); }
+.gd-page .gd-danger:hover { color: #b42318; }
+.gd-page code { padding: 2px 5px; background: var(--gd-sunk); }
+
+.gd-page .gd-chip {
+	display: inline-block;
+	padding: 2px 7px;
+	font-size: 10px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--gd-ink-2);
+	background: var(--gd-sunk);
+	border: 1px solid var(--gd-line);
+}
+.gd-page .gd-chip.is-bad { color: var(--gd-bad); border-color: color-mix(in srgb, var(--gd-bad) 35%, transparent); background: var(--gw-danger-soft, #FEF3F2); }
+
+.gd-page .gd-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.gd-page .gd-toolbar__end { display: inline-flex; gap: 6px; }
+
+.gd-page .gd-redirect-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	padding: 18px 20px;
+}
+.gd-page .gd-redirect-form label { display: grid; gap: 6px; }
+.gd-page .gd-redirect-form label span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gd-ink-3); }
+.gd-page .gd-redirect-form input[type="text"] { width: 260px; }
+.gd-page .gd-redirect-form:target { --gd-tick: var(--gd-accent); border-color: var(--gd-accent); }
+
+.gd-page .tablenav.bottom { margin-top: 10px; }
+
+@media screen and (max-width: 782px) {
+	.gd-page .gd-redirect-form input[type="text"] { width: 100%; }
+	.gd-page .gd-redirect-form label { width: 100%; }
+}
+
+.gd-page .gd-card__btns { align-items: center; }
+.gd-page .gd-card__btns .button { min-height: 32px; line-height: 30px; padding-top: 0; padding-bottom: 0; }
+.gd-page .gd-row-act .button { min-height: 28px; line-height: 26px; padding: 0 10px; }
+
+/* Link-buttons (<a class="button">) and real buttons get different line boxes from core;
+   centre every label with flex so they line up side by side. */
+.gd-page .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+}
+.gd-page .gd-card__foot .button { min-height: 32px; line-height: 1; padding-top: 0; padding-bottom: 0; }
+
+/* Cards read as raised panels, like the dashboard metaboxes. */
+.gd-page .gd-card,
+.gd-page .gd-form,
+.gd-page .gd-redirect-form { background-color: var(--gw-panel, #f6f9f8); box-shadow: var(--gw-shadow-box, 0 1px 2px rgba(13,54,45,.05), 0 8px 22px -14px rgba(13,54,45,.22)); }
+.gd-page .gd-card p { color: var(--gw-ink-2, #34344c); font-size: 12.5px; line-height: 1.6; }
